@@ -131,26 +131,18 @@ a{color:inherit}
 #gift svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #gift p{position:absolute;inset:27% 0 auto;font:400 clamp(34px,7.6vw,64px)/1.1 var(--script)}
 
-/* Our Story: a lace heart. Wedding details: a card with prints of the venue behind it. Each opens when tapped. */
+/* Our Story: a lace heart that opens when tapped */
 .page summary{position:relative;display:block;margin:0 auto;list-style:none;cursor:pointer;transition:translate .56s var(--smooth),scale .7s var(--pop)}
 .page summary::-webkit-details-marker{display:none}
 .page summary:active{scale:.97;transition-duration:.1s}
 .page summary:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .page .tap{display:block;font-size:15px;letter-spacing:.05em;line-height:1.4}
-.page .tap::before{content:"Tap to open"}
-.page [open] .tap::before{content:"Tap to close"}
+#story .tap::before{content:"Tap to open"}
+#story [open] .tap::before{content:"Tap to close"}
 #story summary{--s:min(440px,100vw - 36px);width:var(--s);margin:0 0 0 calc(50% - var(--s)/2);aspect-ratio:880/820;background:url(assets/heart.png) 0 0/100% 100%}
 #story summary>*{position:absolute;inset-inline:0;text-align:center}
 #story summary h2{top:38%;font-size:min(64px,14vw)!important;line-height:1}
 #story .tap{top:55.5%;font-size:min(15px,4vw)}
-#details summary{--s:min(520px,100vw - 36px);width:var(--s);margin:0 0 0 calc(50% - var(--s)/2);aspect-ratio:520/330}
-#details .cover{position:absolute;left:2%;top:7%;width:56%;height:86%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#f5eee6 url(assets/linen.jpg) 0 0/130px;background-blend-mode:soft-light;box-shadow:0 10px 24px #8a786788,0 1px 3px #8a786766,inset 0 0 0 9px #f5eee600,inset 1px 1px 0 #fff}
-#details .cover::before{content:"";position:absolute;inset:11px;border:1px solid #cbbbad;box-shadow:1px 1px 0 #fff,inset 1px 1px 0 #fff}
-#details .cover h2{font-size:min(52px,10.6vw)!important;line-height:1}
-#details .print{position:absolute;width:41%;height:auto;border:min(7px,1.6vw) solid #fffaf4;box-shadow:0 6px 14px #8a786777}
-#details .print:nth-of-type(1){right:3%;top:3%;rotate:3deg}
-#details .print:nth-of-type(2){right:1%;top:49%;rotate:-4deg}
-#details summary svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #story .tale{max-width:31em;margin:30px auto 0;font-size:19px;line-height:1.75;text-wrap:pretty}
 #map{width:min(540px,100vw - 28px);margin:64px 0 0 calc(50% - min(540px,100vw - 28px)/2)}
 #map svg{display:block;width:100%;height:auto;overflow:visible}
@@ -160,10 +152,45 @@ a{color:inherit}
 #map .r{font-size:17px;font-style:italic;letter-spacing:.14em;stroke:none;fill:#7d4f4d}
 #map .draw{stroke-dasharray:1;transition:stroke-dashoffset 3.2s var(--smooth) .5s}
 #map.wait .draw{stroke-dashoffset:1}
-#details dl{display:grid;scroll-margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:44px 48px;width:min(720px,100%);margin:56px auto 0}
-#details dt{font:400 40px/1.15 var(--script)}
-#details dt::after{content:"";display:block;width:44px;height:1px;margin:10px auto 12px;background:var(--pink-deep)}
-#details dd{font-size:20px;line-height:1.5}
+/* Wedding details: an embossed card whose two doors swing open */
+#folio{--s:min(400px,100vw - 44px);position:relative;width:var(--s);margin:0 0 0 calc(50% - var(--s)/2);perspective:1500px;container-type:inline-size;transition:translate .56s var(--smooth)}
+#folio .inside{position:relative;min-height:calc(var(--s)*1.68);padding:9cqw 6cqw 6cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2.6cqw;background:#f6efe8 url(assets/linen.jpg) 0 0/130px;background-blend-mode:soft-light;box-shadow:0 14px 34px #8a786777,0 2px 5px #8a786755}
+#folio .inside::before{content:"";position:absolute;inset:3cqw;border:1px solid #d9b3af;outline:1px solid #e9d5d1;outline-offset:-5px;pointer-events:none}
+#folio p{font-size:max(15px,4.3cqw);line-height:1.4}
+#folio .inside .t{font:400 13cqw/1.1 var(--script)}
+#folio .when{display:flex;align-items:center;justify-content:center;gap:4cqw;font-size:max(15px,4.5cqw);letter-spacing:.06em}
+#folio .when>span:not(.day){width:25cqw;padding:1.6cqw 0;border-block:1px solid var(--pink-deep)}
+#folio .day{font-size:16cqw;line-height:.95;letter-spacing:0;font-variant-numeric:lining-nums}
+#folio .day small{display:block;font-size:max(14px,4.2cqw);line-height:1.3;letter-spacing:.12em}
+#folio .inside .place{font:400 10cqw/1.1 var(--script);margin-bottom:-1.5cqw}
+#folio h3{margin:0;font:400 8.6cqw/1.1 var(--script)}
+#folio .two{display:grid;grid-template-columns:1fr 1fr;width:100%}
+#folio .two p+p{border-left:1px solid #d9b3af}
+#folio b{display:block;font-weight:700;margin-bottom:.2em}
+#folio .pearls{display:block;width:84px;height:12px;background:radial-gradient(circle at 4.5px 4.5px,#fff 0,#fff0 3.4px) 0 0/12px 12px,radial-gradient(circle at 6px 6px,#f3ebe3 0 2.6px,#b3a59a 4.8px,#0000 5.3px) 0 0/12px 12px}
+#folio .shut{position:relative;padding:3px 14px;border:0;background:none;color:inherit;font:400 15px var(--serif);letter-spacing:.05em;cursor:pointer;text-decoration:underline;text-decoration-color:var(--pink-deep);text-underline-offset:5px}
+#folio .shut::after{content:"";position:absolute;inset:-9px -20px}
+#folio .doors{position:absolute;inset:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;transform-style:preserve-3d;transition:visibility 0s}
+#folio .door{position:absolute;top:0;bottom:0;left:0;width:50%;overflow:hidden;transform-origin:0 50%;box-shadow:0 14px 34px #8a786777,0 2px 5px #8a786755;transition:transform 1.25s var(--smooth),opacity .35s linear}
+#folio .door.r{left:auto;right:0;transform-origin:100% 50%}
+#folio .door::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#8a786700 84%,#8a78671c 97%,#8a786740)}
+#folio .door.r::after{background:linear-gradient(270deg,#fffaf400 98.6%,#fffaf4dd)}
+#folio .face{position:absolute;top:0;bottom:0;left:0;width:var(--s);background:url(assets/art.jpg) 0 0/100% 100%}
+#folio .door.r .face{left:auto;right:0}
+#folio .face .t{position:absolute;inset:27% 0 auto;font:400 17cqw/.98 var(--script)}
+#folio .face .rule{position:absolute;left:calc(50% - 22px);top:72.5%;width:44px;height:1px;background:var(--pink-deep)}
+#folio .face .tap{position:absolute;inset:75% 0 auto}
+#folio img{position:absolute;left:36%;top:49.5%;width:28%;height:auto;filter:drop-shadow(0 6px 8px #6f4a4866);transition:transform .7s var(--smooth),opacity .4s linear}
+#folio .doors:hover img{transform:scale(1.05)}
+#folio .doors:active img{transform:scale(.94);transition-duration:.1s}
+#folio .doors:focus-visible,#folio .shut:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+#folio.open .doors{visibility:hidden;transition-delay:1.15s;pointer-events:none}
+#folio.open .door{transform:rotateY(-118deg);opacity:0;transition-delay:.18s,.75s}
+#folio.open .door.r{transform:rotateY(118deg)}
+#folio.open img{transform:translateY(46px) scale(.86) rotate(14deg);opacity:0}
+#folio .inside>*{transition:opacity .7s var(--smooth),translate .9s var(--smooth)}
+#folio:not(.open) .inside>*{opacity:0;translate:0 14px}
+#folio.open .inside>*{transition-delay:.55s}
 
 /* Reply */
 #rsvp{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,30px);font:400 clamp(44px,7.5vw,72px)/1.1 var(--serif)!important;letter-spacing:.16em}
@@ -218,10 +245,6 @@ footer button{font:inherit;color:inherit;background:none;border:0;border-bottom:
  #gift p{font-size:7.4vw}
  .vines h2{font-size:clamp(34px,10.6vw,60px)}
  #story .tale{margin-top:16px;font-size:17px;line-height:1.6}
- #details dl{margin-top:34px;gap:22px}
- #details dt{font-size:31px}
- #details dt::after{margin:5px auto 7px}
- #details dd{font-size:18px;line-height:1.4}
 }
 @media(prefers-reduced-motion:no-preference){
  /* Everything waits a moment after opening, so the 3D card hands over to a card at rest */
@@ -349,22 +372,22 @@ footer button{font:inherit;color:inherit;background:none;border:0;border-bottom:
 <i class="strand"></i>
 
 <section id="details" class="band page">
- <details>
-  <summary>
-   <img class="print" src="assets/print-air.jpg" width="480" height="360" alt="" loading="lazy">
-   <img class="print" src="assets/print-house.jpg" width="480" height="360" alt="" loading="lazy">
-   <span class="cover"><h2>Wedding<br>Details</h2><span class="tap"></span></span>
-   <svg viewBox="0 0 520 330" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-dasharray="0 9.6"><path d="M262 12C300 150 330 300 402 292S470 200 500 236" stroke="#9c8a7b" stroke-width="8.6" transform="translate(1.2 1.8)"/><path d="M262 12C300 150 330 300 402 292S470 200 500 236" stroke="#f3ebe3" stroke-width="8"/><path d="M262 12C300 150 330 300 402 292S470 200 500 236" stroke="#fff" stroke-width="3" transform="translate(-1.2 -1.4)"/></g></svg>
-  </summary>
- <dl>
-  <div><dt>Date</dt><dd>Saturday July 24th 2027</dd></div>
-  <div><dt>Time</dt><dd>5 pm</dd></div>
-  <div><dt>Venue</dt><dd>North Mymms Park<br>Hatfield, AL9 7TH</dd></div>
-  <div><dt>Reply by</dt><dd>April 30th 2027</dd></div>
-  <div><dt>Dress code</dt><dd>Gentlemen: formal or black tie<br>Ladies: formal Pakistani attire</dd></div>
-  <div><dt>Parking</dt><dd>Free on-site parking</dd></div>
- </dl>
- </details>
+ <h2 class="sr">Wedding details</h2>
+ <div id="folio">
+  <div class="inside" inert>
+   <p class="t">Wedding Details</p>
+   <div class="when"><span>Saturday</span><span class="day"><small>July</small>24<small>2027</small></span><span>at 5 pm</span></div>
+   <p class="place">North Mymms Park</p>
+   <p>Hatfield, AL9 7TH</p>
+   <i class="pearls"></i>
+   <h3>Dress code</h3>
+   <div class="two"><p><b>Gentlemen</b>formal or<br>black tie</p><p><b>Ladies</b>formal<br>Pakistani attire</p></div>
+   <i class="pearls"></i>
+   <div class="two"><p><b>Parking</b>free on-site<br>parking</p><p><b>Kindly reply by</b>April 30th<br>2027</p></div>
+   <button class="shut" type="button">Tap to close</button>
+  </div>
+  <button class="doors" type="button" aria-label="Open the wedding details" aria-expanded="false"><span class="door l"><span class="face"><span class="t">Wedding<br>Details</span><span class="rule"></span><span class="tap">Tap to open</span></span></span><span class="door r"><span class="face"><span class="t">Wedding<br>Details</span><span class="rule"></span><span class="tap">Tap to open</span></span></span><img src="assets/seal-pink.png" alt="" width="303" height="297"></button>
+ </div>
 </section>
 
 <i class="strand"></i>
@@ -464,7 +487,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   };
   new IntersectionObserver(([e])=>{seen=e.isIntersecting; if(seen&&!busy){busy=true; last=performance.now(); requestAnimationFrame(step);}}).observe($('#top'));
 
-  const items=document.querySelectorAll('#date h2,#count>div,.date,#cal,#venue h2,#venue address,#film,#gift,.page summary,#map,#details dl>div,#reply-band h2,.by,#reply>*:not(#more,output),footer h2,footer p,footer button');
+  const items=document.querySelectorAll('#date h2,#count>div,.date,#cal,#venue h2,#venue address,#film,#gift,.page summary,#map,#folio,#reply-band h2,.by,#reply>*:not(#more,output),footer h2,footer p,footer button');
   const show=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{
     const el=e.target; show.unobserve(el); el.style.setProperty('--late',Math.min(i,5)*.15+'s'); el.classList.add('in'); el.classList.remove('wait');
     setTimeout(()=>{el.classList.remove('in'); el.style.removeProperty('--late');},2100);   // hands the element back to its own transitions
@@ -498,16 +521,27 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   document.documentElement.addEventListener('pointerleave',()=>want=0);
 }
 
-// When the story or the details open, bring their words into view
+// Wedding details: the doors swing open on tap. What is inside stays out of reach until then.
+{
+  const folio=$('#folio'), doors=folio.querySelector('.doors'), inside=folio.querySelector('.inside'), shut=folio.querySelector('.shut');
+  const set=open=>{
+    folio.classList.toggle('open',open); inside.inert=!open; doors.setAttribute('aria-expanded',open);
+    (open?shut:doors).focus({preventScroll:true});
+    if(open)folio.scrollIntoView({block:folio.offsetHeight<innerHeight?'center':'start'});
+  };
+  doors.onclick=()=>set(true); shut.onclick=()=>set(false);
+}
+
+// When the story opens, bring their words into view
 for(const d of document.querySelectorAll('.page details'))d.addEventListener('toggle',()=>{
   if(!d.open)return;
-  const all=d.offsetHeight<innerHeight, el=all||d.closest('#story')?d:d.lastElementChild;   // show the whole piece when it fits on one screen
+  const all=d.offsetHeight<innerHeight, el=d;   // show the whole piece when it fits on one screen
   el.scrollIntoView({block:all||el.offsetHeight<innerHeight*.8?'center':'start'});
 });
 
 // Magnetic buttons: the one nearest the mouse leans toward it by a few pixels, then eases back. Only one moves at a time.
 {
-  const REACH=36, MOST=7, buttons=document.querySelectorAll('.btn,#pause,#again,.page summary'), cap=v=>Math.max(-MOST,Math.min(MOST,v*.1));
+  const REACH=36, MOST=7, buttons=document.querySelectorAll('.btn,#pause,#again,.page summary,#folio'), cap=v=>Math.max(-MOST,Math.min(MOST,v*.1));
   let held=null;
   const release=()=>{if(held){held.classList.remove('pull'); held.style.translate=''; held=null;}};
   addEventListener('pointermove',e=>{
