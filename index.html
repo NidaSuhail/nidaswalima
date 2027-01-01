@@ -151,21 +151,7 @@ a{color:inherit}
 #details .print:nth-of-type(1){right:3%;top:3%;rotate:3deg}
 #details .print:nth-of-type(2){right:1%;top:49%;rotate:-4deg}
 #details summary svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#story ol{list-style:none;margin:56px auto 0;padding:0;width:min(860px,100%);position:relative}
-#story h3{margin:0 0 8px;font:400 26px/1.3 var(--serif);letter-spacing:.04em}
-#story li{position:relative}
-#story li+li{margin-top:34px;padding-top:76px}
-#story li+li::before{content:"";position:absolute;top:0;left:50%;width:14px;height:42px;margin-left:-7px;background:radial-gradient(circle at 5px 5px,#fff 0,#fff0 4px) 0 0/14px 14px,radial-gradient(circle at 7px 7px,#f3ebe3 0 3px,#b3a59a 5.6px,#0000 6.2px) 0 0/14px 14px}
-@media(min-width:900px){
- /* A string of pearls down the middle, with the moments either side */
- #story ol::before{content:"";position:absolute;inset:0 auto 0 50%;width:14px;margin-left:-7px;background:radial-gradient(circle at 36% 36%,#fff 0,#fff0 28%) 0 0/14px 14px round,radial-gradient(circle closest-side,#f3ebe3 0 43%,#b3a59a 80%,#0000 88%) 0 0/14px 14px round}
- #story li,#story li+li{width:calc(50% - 44px);margin:0;padding:22px 0;text-align:right}
- #story li:nth-child(even){margin-left:auto;text-align:left}
- #story li::before,#story li+li::before{content:"";position:absolute;top:28px;left:auto;right:-55px;width:22px;height:22px;margin:0;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 8%,var(--pink) 48%,#a9706e);box-shadow:0 3px 6px #8a7867aa}
- #story li:nth-child(even)::before{right:auto;left:-55px}
-}
-#story .ayah{max-width:24em;margin:64px auto 0;font-style:italic;font-size:21px;line-height:1.5;text-wrap:balance}
-#story .ayah span{display:block;margin-top:8px;font-style:normal;font-size:15px;letter-spacing:.05em}
+#story .tale{max-width:31em;margin:30px auto 0;font-size:19px;line-height:1.75;text-wrap:pretty}
 #details dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:44px 48px;width:min(720px,100%);margin:56px auto 0}
 #details dt{font:400 40px/1.15 var(--script)}
 #details dt::after{content:"";display:block;width:44px;height:1px;margin:10px auto 12px;background:var(--pink-deep)}
@@ -223,6 +209,7 @@ footer button{font:inherit;color:inherit;background:none;border:0;border-bottom:
  #gift{width:calc(100% + 40px);margin-inline:-20px}
  #gift p{font-size:7.4vw}
  .vines h2{font-size:clamp(34px,10.6vw,60px)}
+ #story .tale{margin-top:16px;font-size:17px;line-height:1.6}
  #details dl{margin-top:34px;gap:22px}
  #details dt{font-size:31px}
  #details dt::after{margin:5px auto 7px}
@@ -327,15 +314,7 @@ footer button{font:inherit;color:inherit;background:none;border:0;border-bottom:
 <section id="story" class="band page">
  <details>
   <summary><h2>Our Story</h2><span class="tap"></span></summary>
-  <div>
-  <ol>
-   <li><h3>The same bus</h3><p>From 2018 to 2020 we took the same school bus, never guessing that we were already written for one another.</p></li>
-   <li><h3>St George's, 2020</h3><p>We first met when we started at St George's, University of London, and soon became good friends.</p></li>
-   <li><h3>Home to Essex</h3><p>We both applied to the same medical school, back home in Essex. Alhamdulillah, we both got in, our paths entwined once more.</p></li>
-   <li><h3>Written by Allah</h3><p>In our second year of medicine, Allah allowed our hearts to meet. The rest is history.</p></li>
-  </ol>
-  <p class="ayah">“And He placed between you affection and mercy.”<span>Qur'an 30:21</span></p>
-  </div>
+  <p class="tale">For two years we shared the same school bus, never knowing what Allah had already written for us. We met in 2020 at St George's, University of London, and became good friends. Our paths stayed entwined, leading us both home to Essex and to the same medical school. There, in our second year, Allah allowed our hearts to meet, and the rest is history.</p>
  </details>
 </section>
 
@@ -457,7 +436,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   };
   new IntersectionObserver(([e])=>{seen=e.isIntersecting; if(seen&&!busy){busy=true; last=performance.now(); requestAnimationFrame(step);}}).observe($('#top'));
 
-  const items=document.querySelectorAll('#date h2,#count>div,.date,#cal,#venue h2,#venue address,#film,#gift,.page summary,#story li,.ayah,#details dl>div,#reply-band h2,.by,#reply>*:not(#more,output),footer h2,footer p,footer button');
+  const items=document.querySelectorAll('#date h2,#count>div,.date,#cal,#venue h2,#venue address,#film,#gift,.page summary,#details dl>div,#reply-band h2,.by,#reply>*:not(#more,output),footer h2,footer p,footer button');
   const show=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{
     const el=e.target; show.unobserve(el); el.style.setProperty('--late',Math.min(i,5)*.15+'s'); el.classList.add('in'); el.classList.remove('wait');
     setTimeout(()=>{el.classList.remove('in'); el.style.removeProperty('--late');},2100);   // hands the element back to its own transitions
@@ -493,7 +472,9 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 
 // When the story or the details open, bring their words into view
 for(const d of document.querySelectorAll('.page details'))d.addEventListener('toggle',()=>{
-  if(d.open)d.lastElementChild.scrollIntoView({block:d.lastElementChild.offsetHeight>innerHeight*.8?'start':'center'});
+  if(!d.open)return;
+  const all=d.offsetHeight<innerHeight, el=all?d:d.lastElementChild;   // show the whole piece when it fits on one screen
+  el.scrollIntoView({block:all||el.offsetHeight<innerHeight*.8?'center':'start'});
 });
 
 // Magnetic buttons: the one nearest the mouse leans toward it by a few pixels, then eases back. Only one moves at a time.
