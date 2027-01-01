@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--linen:#e9dfd6;--light:#fffaf4;--shade:#b9a797;--ink:#1b1613;--line:#6f6a64;
 /* One accent: the dusty pink from the wedding flowers, in three depths */
@@ -27,7 +27,9 @@
 /* Apple's springs. smooth and snappy are fitted beziers, which iPhones run at full frame rate; pop keeps the real overshoot for small feedback */
 --smooth:cubic-bezier(.226,.172,.148,1);--snappy:cubic-bezier(.222,.059,.307,.995);
 --pop:linear(0,.146,.423,.685,.874,.984,1.034,1.046,1.039,1.027,1.014,1.006,1.001,.998,.998,.998,.999,.999,1,1,1);
---stage:radial-gradient(ellipse at 50% 38%,#a58a6c,#6f5640 52%,#38291c);--script:"Pinyon Script","Snell Roundhand",cursive;--serif:"PT Serif",Georgia,serif}
+--stage:radial-gradient(ellipse at 50% 38%,#a58a6c,#6f5640 52%,#38291c);--script:"Pinyon Script","Snell Roundhand",cursive;--serif:"PT Serif",Georgia,serif;
+/* Script is for names and flourishes. Anything a guest must read at a glance uses --title. */
+--title:"Cormorant Garamond","Cochin","PT Serif",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--linen) url(assets/linen.jpg) 0 0/130px;color:var(--ink);font:400 18px/1.6 var(--serif);overflow-x:clip}
@@ -103,10 +105,10 @@ a{color:inherit}
 #count div{display:flex;flex-direction:column-reverse;justify-content:center;width:clamp(72px,19vw,168px);aspect-ratio:.74;border-radius:99px 99px 20px 20px;background:url(assets/linen.jpg) 0 0/130px;box-shadow:var(--raise);position:relative;padding:12px 0 10px}
 /* Pearls are drawn, because iPhones turn a dotted border into squares */
 #count div::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 74 100%22%3E%3Cpath d=%22M5.5 37A31.5 31.5 0 0 1 68.5 37V91A3.5 3.5 0 0 1 65 94.5H9A3.5 3.5 0 0 1 5.5 91Z%22 fill=%22none%22 stroke=%22%23b3a293%22 stroke-width=%222.3%22 stroke-linecap=%22round%22 stroke-dasharray=%220 4.2805%22 transform=%22translate%28.35 .45%29%22/%3E%3Cpath d=%22M5.5 37A31.5 31.5 0 0 1 68.5 37V91A3.5 3.5 0 0 1 65 94.5H9A3.5 3.5 0 0 1 5.5 91Z%22 fill=%22none%22 stroke=%22%23fffaf4%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-dasharray=%220 4.2805%22/%3E%3C/svg%3E") 0 0/100% 100%}
-#count dd{font:400 clamp(27px,6vw,58px)/1.1 var(--serif);font-variant-numeric:tabular-nums lining-nums}
+#count dd{font:500 clamp(32px,6.8vw,66px)/1 var(--title);font-variant-numeric:tabular-nums lining-nums}
 #count dt{font-size:clamp(13px,1.8vw,17px)}
 .date{font-size:clamp(21px,3vw,28px)}
-.date strong{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,30px);margin-top:10px;font:400 clamp(66px,12vw,112px)/1.1 var(--script);white-space:nowrap}
+.date strong{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,30px);margin-top:10px;font:500 clamp(54px,10vw,92px)/1.1 var(--title);font-variant-numeric:lining-nums;white-space:nowrap}
 .date strong::before,.date strong::after{content:"";width:clamp(34px,9vw,110px);height:2px;border-radius:2px;background:var(--pink-deep)}
 
 #cal{margin-top:34px}
@@ -139,16 +141,16 @@ a{color:inherit}
 .page .tap{display:block;font-size:15px;letter-spacing:.05em;line-height:1.4}
 #story .tap::before{content:"Tap to open"}
 #story [open] .tap::before{content:"Tap to close"}
-#story summary{--s:min(440px,100vw - 36px);width:var(--s);margin:0 0 0 calc(50% - var(--s)/2);aspect-ratio:880/820;background:url(assets/heart.png) 0 0/100% 100%}
+#story summary{--s:min(490px,100vw - 12px);width:var(--s);margin:0 0 0 calc(50% - var(--s)/2);aspect-ratio:880/820;background:url(assets/heart.png) 0 0/100% 100%}
 #story summary>*{position:absolute;inset-inline:0;text-align:center}
-#story summary h2{top:38%;font-size:min(64px,14vw)!important;line-height:1}
+#story summary h2{top:38%;font:500 min(57px,12.4vw)/1 var(--title)!important}
 #story .tap{top:55.5%;font-size:min(15px,4vw)}
 #story .tale{max-width:31em;margin:30px auto 0;font-size:19px;line-height:1.75;text-wrap:pretty}
 #map{width:min(540px,100vw - 28px);margin:64px 0 0 calc(50% - min(540px,100vw - 28px)/2)}
 #map svg{display:block;width:100%;height:auto;overflow:visible}
 #map text{fill:var(--ink);font-family:var(--serif);paint-order:stroke;stroke:#fbf6f0;stroke-width:7px;stroke-linejoin:round}
 #map .n{font-size:21px;font-weight:700}#map .s{font-size:19px;font-style:italic}
-#map .t{font:400 72px var(--script);stroke:none}
+#map .t{font:500 62px var(--title);stroke:none}
 #map .r{font-size:17px;font-style:italic;letter-spacing:.14em;stroke:none;fill:#7d4f4d}
 #map .draw{stroke-dasharray:1;transition:stroke-dashoffset 3.2s var(--smooth) .5s}
 #map.wait .draw{stroke-dashoffset:1}
@@ -156,7 +158,7 @@ a{color:inherit}
 #folio{--s:min(400px,100vw - 44px);position:relative;width:var(--s);margin:0 0 0 calc(50% - var(--s)/2);perspective:1500px;container-type:inline-size;transition:translate .56s var(--smooth)}
 #folio .inside{position:relative;min-height:calc(var(--s)*1.68);padding:7cqw 4cqw 5cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;background:url(assets/linen.jpg) 0 0/130px;box-shadow:0 14px 34px #8a786777,0 2px 5px #8a786755}
 #folio dl{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-#folio dt{font:400 max(29px,8.4cqw)/1.15 var(--script)}
+#folio dt{font:600 max(25px,7.2cqw)/1.15 var(--title);letter-spacing:.02em}
 #folio dt::after{content:"";display:block;width:44px;height:1px;margin:5px auto 6px;background:var(--pink-deep)}
 #folio dd{font-size:max(16px,4.7cqw);line-height:1.4}
 #folio .shut{position:relative;padding:3px 14px;border:0;background:none;color:inherit;font:400 15px var(--serif);letter-spacing:.05em;cursor:pointer;text-decoration:underline;text-decoration-color:var(--pink-deep);text-underline-offset:5px}
@@ -168,7 +170,7 @@ a{color:inherit}
 #folio .door.r::after{background:linear-gradient(270deg,#fffaf400 98.6%,#fffaf4dd)}
 #folio .face{position:absolute;top:0;bottom:0;left:0;width:var(--s);background:url(assets/art.jpg) 0 0/100% 100%}
 #folio .door.r .face{left:auto;right:0}
-#folio .face .t{position:absolute;inset:27% 0 auto;font:400 17cqw/.98 var(--script)}
+#folio .face .t{position:absolute;inset:27.5% 0 auto;font:500 14.5cqw/1 var(--title)}
 #folio .face .rule{position:absolute;left:calc(50% - 22px);top:72.5%;width:44px;height:1px;background:var(--pink-deep)}
 #folio .face .tap{position:absolute;inset:75% 0 auto}
 #folio img{position:absolute;left:36%;top:49.5%;width:28%;height:auto;filter:drop-shadow(0 6px 8px #6f4a4866);transition:transform .7s var(--smooth),opacity .4s linear}
@@ -184,7 +186,7 @@ a{color:inherit}
 #folio.open .inside>*{transition-delay:.55s}
 
 /* Reply */
-#rsvp{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,30px);font:400 clamp(44px,7.5vw,72px)/1.1 var(--serif)!important;letter-spacing:.16em}
+#rsvp{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,30px);font:500 clamp(50px,8vw,78px)/1.1 var(--title)!important;letter-spacing:.16em}
 #rsvp span{margin-right:-.16em}
 #rsvp::before,#rsvp::after{content:"";width:clamp(34px,9vw,110px);height:2px;background:var(--pink-deep)}
 #reply-band .by{margin-top:14px;font-size:clamp(19px,2.6vw,23px)}
@@ -195,9 +197,10 @@ form{max-width:500px;margin:44px auto 0;display:grid;gap:34px;text-align:left}
 .otherbox{margin-top:24px}
 .pick.chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips label{min-height:46px;padding:0 16px 0 14px;gap:10px}
-input,textarea{font-weight:400!important}
+input,textarea{font:400 18px/1.4 var(--serif)!important;letter-spacing:0;font-variant-numeric:lining-nums}
 form [hidden]{display:none!important}
-label,legend{display:block;font-weight:700;padding:0}
+label,legend{display:block;text-wrap:balance;font:600 21px/1.3 var(--title);letter-spacing:.01em;padding:0}
+.pick label{font:400 18px/1.4 var(--serif);letter-spacing:0}
 input:not([type=radio],[type=checkbox]),textarea{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 2px;font:inherit;color:inherit;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
 input:not([type=radio],[type=checkbox]):focus,textarea:focus{outline:0;border-bottom-color:var(--ink);box-shadow:0 2px 0 var(--pink-deep)}
 textarea{resize:vertical}
@@ -235,7 +238,7 @@ footer button{font:inherit;color:inherit;background:none;border:0;border-bottom:
  #gift{width:calc(100% + 40px);margin-inline:-20px}
  #gift p{font-size:7.4vw}
  .vines h2{font-size:clamp(34px,10.6vw,60px)}
- #story .tale{margin-top:16px;font-size:17px;line-height:1.6}
+ #story .tale{margin-top:-4px;font-size:17px;line-height:1.6}
 }
 @media(prefers-reduced-motion:no-preference){
  /* Everything waits a moment after opening, so the 3D card hands over to a card at rest */
@@ -321,7 +324,9 @@ footer button{font:inherit;color:inherit;background:none;border:0;border-bottom:
    <clipPath id="cliptall" clipPathUnits="objectBoundingBox"><path transform="scale(.001 0.00080000)" d="M500 6C476 72 430 100 370 112C290 126 236 140 216 196C140 194 84 226 72 296C34 306 12 334 12 384V1190C12 1222 30 1238 62 1238H938C970 1238 988 1222 988 1190V384C988 334 966 306 928 296C916 226 860 194 784 196C764 140 710 126 630 112C570 100 524 72 500 6Z"/></clipPath>
   </defs></svg>
   <video muted loop playsinline preload="none" poster="assets/venue.jpg" aria-label="North Mymms Park from the air, then the walk through the gates to the house">
-   <source src="assets/venue-small.mp4" type="video/mp4" media="(max-width:900px)">
+   <source src="assets/venue-phone.mp4" type='video/mp4; codecs="hvc1.1.6.L123.90"' media="(max-width:700px)">
+   <source src="assets/venue-phone-h264.mp4" type="video/mp4" media="(max-width:700px)">
+   <source src="assets/venue-hd.mp4" type='video/mp4; codecs="hvc1.1.6.L123.90"'>
    <source src="assets/venue.mp4" type="video/mp4">
   </video>
   <svg class="w" viewBox="0 0 1000 620" aria-hidden="true"><use class="lo" href="#wide" stroke="#8a7664" stroke-opacity=".5" stroke-width="20"/><use class="hi" href="#wide" stroke="#fffaf4" stroke-width="20"/><use href="#wide" stroke="#ece3da" stroke-width="18"/><use class="lo" href="#wide" stroke="#a08e7e" stroke-width="8.4" stroke-dasharray="0 15" stroke-linecap="round"/><use href="#wide" stroke="#fffaf4" stroke-width="7.6" stroke-dasharray="0 15" stroke-linecap="round"/></svg>
@@ -329,35 +334,6 @@ footer button{font:inherit;color:inherit;background:none;border:0;border-bottom:
   <button id="pause" type="button" aria-label="Pause the video"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p" d="M6 4V16M14 4V16"/><path class="g" d="M6 3.5L16 10L6 16.5Z"/></svg></button>
  </figure>
  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=North+Mymms+Park+Hatfield+AL9+7TH" target="_blank" rel="noopener">Get directions</a>
-</section>
-
-<i class="strand"></i>
-
-<section id="story" class="band page">
- <details>
-  <summary><h2>Our Story</h2><span class="tap"></span></summary>
-  <p class="tale">For two years we shared the same school bus, never knowing what Allah had already written for us. We met in 2020 at St George's, University of London, and became good friends. Our paths stayed entwined, leading us both home to Essex and to the same medical school. There, in our second year, Allah allowed our hearts to meet, and the rest is history.</p>
-  <figure id="map">
-   <svg viewBox="0 0 600 926" role="img" aria-label="Map of us: St George's, University of London, where we met. Anglia Ruskin University, our medical school in Essex. North Mymms Park, our wedding reception.">
-    <defs><path id="mf" d="M300 6C286 58 258 78 222 86C174 97 142 108 130 148C84 146 50 170 43 220C20 228 8 248 8 284V884C8 908 19 918 38 918H562C581 918 592 908 592 884V284C592 248 580 228 557 220C550 170 516 146 470 148C458 108 426 97 378 86C342 78 314 58 300 6Z"/><clipPath id="mc"><use href="#mf"/></clipPath>
-     <radialGradient id="mp" cx=".5" cy=".4" r=".75"><stop stop-color="#fbf6f0"/><stop offset="1" stop-color="#f1e8df"/></radialGradient>
-     <mask id="mm" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="926"><path class="draw" pathLength="1" d="M218 800C330 750 392 690 356 618S246 540 292 466S376 398 436 394C410 318 336 288 294 316S230 346 172 352" fill="none" stroke="#fff" stroke-width="26"/></mask></defs>
-    <use href="#mf" fill="url(#mp)"/>
-    <g clip-path="url(#mc)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-     <g stroke="#d9cbbf" stroke-width="1.6"><path d="M62 300v-9M54 292L62 278L70 292ZM56 284L62 270L68 284"/><path d="M84 312v-7.2M77.6 305.6L84 294.4L90.4 305.6ZM79.2 299.2L84 288.0L88.8 299.2"/><path d="M40 392v-9.9M31.2 383.2L40 367.8L48.8 383.2ZM33.4 374.4L40 359.0L46.6 374.4"/><path d="M118 300v-6.3M112.4 294.4L118 284.6L123.6 294.4ZM113.8 288.8L118 279.0L122.2 288.8"/><path d="M238 430v-12"/><circle cx="238" cy="411.0" r="8.0"/><path d="M260 446v-8.1M252.8 438.8L260 426.2L267.2 438.8ZM254.6 431.6L260 419.0L265.4 431.6"/><path d="M520 330v-9M512 322L520 308L528 322ZM514 314L520 300L526 314"/><path d="M546 344v-7.2M539.6 337.6L546 326.4L552.4 337.6ZM541.2 331.2L546 320.0L550.8 331.2"/><path d="M560 470v-9.600000000000001"/><circle cx="560" cy="454.8" r="6.4"/><path d="M36.0 556v-8.8L44 539.2L52.0 547.2V556ZM41.6 556v-5.6000000000000005h4.800000000000001v5.6000000000000005"/><path d="M510 610v-11L520 589L530 599V610ZM517 610v-7h6v7"/><path d="M538.0 620v-8.8L546 603.2L554.0 611.2V620ZM543.6 620v-5.6000000000000005h4.800000000000001v5.6000000000000005"/><path d="M60 850v-11L70 829L80 839V850ZM67 850v-7h6v7"/><path d="M90.0 862v-8.8L98 845.2L106.0 853.2V862ZM95.6 862v-5.6000000000000005h4.800000000000001v5.6000000000000005"/><path d="M40 862v-9M32 854L40 840L48 854ZM34 846L40 832L46 846"/><path d="M321.0 850v-9.9L330 831.1L339.0 840.1V850ZM327.3 850v-6.3h5.4v6.3"/><path d="M358 862v-12"/><circle cx="358" cy="843.0" r="8.0"/><path d="M526 790v-11L536 769L546 779V790ZM533 790v-7h6v7"/><path d="M512 800v-8.1M504.8 792.8L512 780.2L519.2 792.8ZM506.6 785.6L512 773.0L517.4 785.6"/><path d="M560 812v-9M552 804L560 790L568 804ZM554 796L560 782L566 796"/><path d="M560 306.3C547.4 298.2 553.7 289.2 560 296.4C566.3 289.2 572.6 298.2 560 306.3Z"/><path d="M36 475.6C24.799999999999997 468.4 30.4 460.4 36 466.8C41.6 460.4 47.2 468.4 36 475.6Z"/><path d="M250 886.3C237.4 878.2 243.7 869.2 250 876.4C256.3 869.2 262.6 878.2 250 886.3Z"/><path d="M390 885.6C378.8 878.4 384.4 870.4 390 876.8C395.6 870.4 401.2 878.4 390 885.6Z"/><path d="M140 870v-10.8"/><circle cx="140" cy="852.9" r="7.2"/></g>
-     <g stroke="#b9a797" stroke-opacity=".5" stroke-width="9" transform="translate(1.6 2.2)"><path d="M-10 470C70 456 110 500 160 596S250 760 230 940"/><path d="M160 596C240 560 330 600 430 572S560 520 612 540"/><path d="M165 330C200 420 150 500 160 596"/><path d="M430 572C410 470 470 430 440 350S520 240 612 250"/><path d="M165 330C260 300 340 380 440 350"/><path d="M215 800C320 770 400 800 470 860S560 900 612 880"/><path d="M430 572C440 660 420 740 470 860"/><path d="M-10 790C70 770 130 800 215 800"/><path d="M-10 330C50 350 100 330 165 330"/><path d="M300 548C290 470 320 420 300 330"/></g><g stroke="#fff" stroke-width="9" transform="translate(-1 -1.3)"><path d="M-10 470C70 456 110 500 160 596S250 760 230 940"/><path d="M160 596C240 560 330 600 430 572S560 520 612 540"/><path d="M165 330C200 420 150 500 160 596"/><path d="M430 572C410 470 470 430 440 350S520 240 612 250"/><path d="M165 330C260 300 340 380 440 350"/><path d="M215 800C320 770 400 800 470 860S560 900 612 880"/><path d="M430 572C440 660 420 740 470 860"/><path d="M-10 790C70 770 130 800 215 800"/><path d="M-10 330C50 350 100 330 165 330"/><path d="M300 548C290 470 320 420 300 330"/></g><g stroke="#ece2d8" stroke-width="8"><path d="M-10 470C70 456 110 500 160 596S250 760 230 940"/><path d="M160 596C240 560 330 600 430 572S560 520 612 540"/><path d="M165 330C200 420 150 500 160 596"/><path d="M430 572C410 470 470 430 440 350S520 240 612 250"/><path d="M165 330C260 300 340 380 440 350"/><path d="M215 800C320 770 400 800 470 860S560 900 612 880"/><path d="M430 572C440 660 420 740 470 860"/><path d="M-10 790C70 770 130 800 215 800"/><path d="M-10 330C50 350 100 330 165 330"/><path d="M300 548C290 470 320 420 300 330"/></g>
-     <path d="M-10 668C60 690 96 640 150 646C214 653 214 716 276 712C338 708 330 642 392 640C452 638 452 694 506 694C548 694 570 668 612 664" stroke="#b98a87" stroke-opacity=".45" stroke-width="44" transform="translate(1.5 3)"/><path d="M-10 668C60 690 96 640 150 646C214 653 214 716 276 712C338 708 330 642 392 640C452 638 452 694 506 694C548 694 570 668 612 664" stroke="#fff" stroke-width="44" transform="translate(-1 -2)"/><path d="M-10 668C60 690 96 640 150 646C214 653 214 716 276 712C338 708 330 642 392 640C452 638 452 694 506 694C548 694 570 668 612 664" stroke="#e6bfbb" stroke-width="42"/>
-     <g stroke="#f7e4e1" stroke-width="2"><path d="M262 708q5 -5 10 0t10 0t10 0"/><path d="M318 694q5 -5 10 0t10 0t10 0"/><path d="M560 676q5 -5 10 0t10 0t10 0"/></g>
-     <g stroke="#c9a5a1" stroke-width="1.8" fill="#fbf6f0"><g transform="translate(146 560) scale(1.35)"><path d="M-32 14V-20Q-32 -26 -26 -26H26Q32 -26 32 -20V14ZM-32 -6H32M-26 -20h10v9h-10zM-11 -20h10v9h-10zM4 -20h10v9h-10zM19 -20h8v9h-8zM-26 0h10v8h-10zM-11 0h10v8h-10zM4 0h10v8h-10z"/><circle cx="-18" cy="15" r="5"/><circle cx="18" cy="15" r="5"/></g><g transform="translate(520 690)"><path d="M-52 10H52M-26 10V-30H-12V10M12 10V-30H26V10M-26 -30L-19 -44L-12 -30M12 -30L19 -44L26 -30M-12 -20H12M-12 -14H12M-52 8Q-34 0 -26 -22M52 8Q34 0 26 -22M-22 10V0Q-19 -5 -16 0V10M16 10V0Q19 -5 22 0V10"/></g><g transform="translate(536 560)"><path d="M-26 8V-14H26V8ZM-16 -14C-20 -32 -6 -36 0 -46C6 -36 20 -32 16 -14M0 -46V-52M-36 8V-34L-32 -42L-28 -34V8M28 8V-34L32 -42L36 -34V8M-5 8V-2Q0 -9 5 -2V8M-19 0v-5q3 -4 6 0v5M13 0v-5q3 -4 6 0v5"/><path d="M3 -60A5 5 0 1 0 3 -52A4 4 0 1 1 3 -60Z"/></g><g transform="translate(226 642) scale(1.15)"><path d="M-7 10V-38H7V10M-9 -38H9V-54H-9ZM-9 -54L0 -72L9 -54"/><circle cx="0" cy="-46" r="5"/><path d="M0 -49V-46H3"/></g></g>
-    </g>
-    <path id="mr" d="M-10 668C60 690 96 640 150 646C214 653 214 716 276 712C338 708 330 642 392 640C452 638 452 694 506 694C548 694 570 668 612 664" fill="none"/><text class="r" dy="6"><textPath href="#mr" startOffset="8%">River Thames</textPath></text>
-    <g mask="url(#mm)" fill="none" stroke-linecap="round" stroke-dasharray="0 10.5"><path d="M218 800C330 750 392 690 356 618S246 540 292 466S376 398 436 394C410 318 336 288 294 316S230 346 172 352" stroke="#a9706e" stroke-width="8.6" transform="translate(.8 1.3)"/><path d="M218 800C330 750 392 690 356 618S246 540 292 466S376 398 436 394C410 318 336 288 294 316S230 346 172 352" stroke="#d9a5a2" stroke-width="7.8"/><path d="M218 800C330 750 392 690 356 618S246 540 292 466S376 398 436 394C410 318 336 288 294 316S230 346 172 352" stroke="#fff" stroke-opacity=".85" stroke-width="2.8" transform="translate(-1.3 -1.5)"/></g>
-    <g class="pins"><g transform="translate(172 354) scale(1.2)"><path d="M-76 2V-46L-72 -76H-54L-30 -72L0 -60L30 -72L54 -76H72L76 -46V2Z" fill="#a08c7a" fill-opacity=".38" stroke="#a08c7a" stroke-opacity=".38" stroke-width="15" stroke-linejoin="round" transform="translate(2 3)"/><path d="M-76 2V-46L-72 -76H-54L-30 -72L0 -60L30 -72L54 -76H72L76 -46V2Z" fill="#fffaf4" stroke="#fffaf4" stroke-width="15" stroke-linejoin="round"/><g fill="none" stroke="#2a2320" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M-23 0V-36H23V0Z" fill="#e9c4c0"/><path d="M-26 -36H26M-7 0V-16Q0 -24 7 -16V0M-18 -28h7v12h-7zM11 -28h7v12h-7zM-10 -36V-58H-4V-36M4 -36V-58H10V-36M-12 -58H-2M2 -58H12"/><path d="M-70 0V-44L-65 -44L-65 -51L-59 -51L-52 -62L-45 -51L-39 -51L-39 -44L-34 -44V0Z" fill="#e9c4c0"/><path d="M-60 -34h16v11h-16ZM-52 -34v11M-60 -15h16v9h-16ZM-52 -15v9"/><path d="M-34 0V-52H-23V0M-35 -52H-22C-22 -62 -28.5 -62 -28.5 -71C-28.5 -62 -35 -62 -35 -52" fill="#fffaf4"/><path d="M-70 -46V-74h5V-53M-62 -57V-78h5V-58M-71 -74h7M-63 -78h7"/><path d="M70 0V-44L65 -44L65 -51L59 -51L52 -62L45 -51L39 -51L39 -44L34 -44V0Z" fill="#e9c4c0"/><path d="M60 -34h-16v11h16ZM52 -34v11M60 -15h-16v9h16ZM52 -15v9"/><path d="M34 0V-52H23V0M35 -52H22C22 -62 28.5 -62 28.5 -71C28.5 -62 35 -62 35 -52" fill="#fffaf4"/><path d="M70 -46V-74h-5V-53M62 -57V-78h-5V-58M71 -74h-7M63 -78h-7"/><path d="M-78 0H78"/></g></g><g transform="translate(436 390) scale(1.2)"><path d="M0 14C-46 -14 -34 -58 -8 -48L0 -40L8 -48C34 -58 44 -18 30 -2L36 6L28 32L14 36L0 30Z" fill="#a08c7a" fill-opacity=".38" stroke="#a08c7a" stroke-opacity=".38" stroke-width="15" stroke-linejoin="round" transform="translate(2 3)"/><path d="M0 14C-46 -14 -34 -58 -8 -48L0 -40L8 -48C34 -58 44 -18 30 -2L36 6L28 32L14 36L0 30Z" fill="#fffaf4" stroke="#fffaf4" stroke-width="15" stroke-linejoin="round"/><g fill="none" stroke="#2a2320" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 12C-44 -14 -32 -56 -8 -46C-3 -44 0 -38 0 -34C0 -38 3 -44 8 -46C32 -56 44 -14 0 12Z" fill="#e9c4c0"/><path d="M0 12V20Q0 32 14 32Q28 32 28 18V12"/><circle cx="28" cy="5" r="7" fill="#fffaf4"/><circle cx="28" cy="5" r="2.4"/><path d="M-20 -22H-11L-6 -33L1 -11L6 -22H19"/></g></g><g transform="translate(218 798) scale(1.2)"><path d="M-46 -26L0 -48L46 -26L40 18H30L0 16L-26 8L-27 -14Z" fill="#a08c7a" fill-opacity=".38" stroke="#a08c7a" stroke-opacity=".38" stroke-width="15" stroke-linejoin="round" transform="translate(2 3)"/><path d="M-46 -26L0 -48L46 -26L40 18H30L0 16L-26 8L-27 -14Z" fill="#fffaf4" stroke="#fffaf4" stroke-width="15" stroke-linejoin="round"/><g fill="none" stroke="#2a2320" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M-44 -26L0 -46L44 -26L0 -6Z" fill="#e9c4c0"/><path d="M-25 -17V6Q0 20 25 6V-17" fill="#fffaf4"/><path d="M0 -26L36 -20V4M36 4l-4 12h8ZM-44 -26L0 -6L44 -26"/></g></g></g>
-    <g text-anchor="middle"><text x="172" y="392" class="n">North Mymms Park</text><text x="172" y="415" class="s">our wedding reception</text><text x="436" y="456" class="n">Anglia Ruskin</text><text x="436" y="480" class="n">University</text><text x="436" y="503" class="s">medical school, Essex</text><text x="218" y="848" class="n">St George's,</text><text x="218" y="872" class="n">University of London</text><text x="218" y="895" class="s">where we met</text><text x="300" y="220" class="s">London, Hertfordshire and Essex</text><text x="300" y="168" class="t">Map of Us</text></g>
-    <g fill="none" stroke-linejoin="round"><use class="lo" href="#mf" stroke="#8a7664" stroke-opacity=".5" stroke-width="14"/><use class="hi" href="#mf" stroke="#fffaf4" stroke-width="14"/><use href="#mf" stroke="#ece3da" stroke-width="13"/><use class="lo" href="#mf" stroke="#a08e7e" stroke-width="6.4" stroke-dasharray="0 11" stroke-linecap="round"/><use href="#mf" stroke="#fffaf4" stroke-width="5.8" stroke-dasharray="0 11" stroke-linecap="round"/></g>
-   </svg>
-  </figure>
- </details>
 </section>
 
 <i class="strand"></i>
